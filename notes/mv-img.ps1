@@ -1,0 +1,1 @@
+param($id); $d="./assets/course$id"; mkdir $d -Force | Out-Null; mv *.png,*.jpg $d
