@@ -1,0 +1,31 @@
+- 域
+  - 根域
+  - 顶级域
+  - 权威域
+- DNS：
+  - 树形域管理
+  - 查询
+    - 递归查询：电脑问递归服务器
+    - 迭代查询：递归服务器问各级服务器（根服务器、TLD服务器、权威服务器）
+  - 报文格式
+    - 五部分组成 header/question/answer/authority/additional
+    - header：
+      - transaction id
+      - flags：QR/Opcode/AA/RD/RA/RCODE
+      - 4*每个区的计数
+    - question：查什么（查域名/别名）
+    - answer：查的结果，如果查域名没查到，会返回空
+    - author：谁管理这个结果
+    - addition：额外信息，比如管理这个结果的人的地址信息
+- attacks：
+  - local：
+    - dns欺骗（直接骗主机）
+    - 缓存投毒
+      - 投域名
+      - 伪造ns让一整个域被我们的server劫持
+      - 伪造多个域（别的域基本成功不了）
+      - addition几个域（只有子集能成功）
+  - remote
+    - kaminsky攻击：伪装成dns服务器的客户发起请求，然后狂猜dns的外发的请求并狂劫持特定域名
+  - 还有reserve，因为dns可以由ip查域名
+  - 还有dns rebinding，来源于浏览器不看ip，只看域名
