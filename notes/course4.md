@@ -3,6 +3,7 @@
   - 协议内容
 - tcp attacks
   - 泛洪攻击（queue不同端口独立）
+    - syn cookie 应对方案
   - reset 攻击
   - hijacking
   - mitnick 与 初始序列随机化
