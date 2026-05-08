@@ -1,0 +1,18 @@
+核心内容：
+- 防火墙：
+  - 分类
+    - 只看包
+    - 看状态（上下文）
+    - 代理
+  - 原理
+    - netfilter hook
+      - pre_routing\forward\local_in\local_out\post_routing
+      - 这些位置可以配置各种逻辑。筛选、修改等等
+  - iptable：基于netfilter hook构建的用户层配置工具
+    - 利用hook以及常见的功能需求（过滤/筛选）分类出了filter/nat/mangle/raw这些table。可以直接配置这些table而不需要自己去写与内核有关的代码
+  - xdp/ebpf：性能优于nf的工具
+    - ebpf：动态地向内核插入一段高效地代码
+    - xdp是ebpf在网络层一个特例，允许用户在数据包未进入nf/内核协议栈的时候，就在驱动层将其处理掉。所以它很高效
+  - conntrack 状态管理
+    - new/established/related/invalid
+  - 如何绕过防火墙：利用弱点和隧道
